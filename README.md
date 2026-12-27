@@ -116,8 +116,6 @@ Agentic-Chatbot/
 - `Chat.db` — Stores conversation checkpoints.
 - `faissDB/` — Stores the FAISS vector index generated from uploaded PDFs.
 
-These files may be created at runtime and are not necessarily included in the repository.
-
 ## ⚙️ Requirements
 
 Before running the application, ensure you have:
@@ -157,20 +155,14 @@ LANGSMITH_PROJECT=agentic-chatbot
 
 Replace the placeholder values with your actual credentials.
 
-> **Important:** The Azure OpenAI configuration must be available when the application initializes. Other credentials are required when their corresponding tools are used.
-
-Never commit your `.env` file or expose API keys in your source code.
-
 ## 🚀 Getting Started
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/your-repository.git
-cd your-repository
+git clone https://github.com/mdasmar/Agentic-Chatbot.git
+cd Agentic-Chatbot
 ```
-
-Replace the repository URL with your actual GitHub repository URL.
 
 ### 2. Create a Virtual Environment
 
@@ -379,8 +371,6 @@ LANGSMITH_PROJECT
 
 Ensure that the workflow passes the required variables to the container when starting it.
 
-> **Note:** The workflow currently contains placeholder linting and unit-testing steps. A complete automated test suite is not included in the current project.
-
 ## 🧪 Testing
 
 The repository includes an exploratory Jupyter notebook:
@@ -388,31 +378,6 @@ The repository includes an exploratory Jupyter notebook:
 ```text
 testing.ipynb
 ```
-
-The notebook was used during development and references a local PDF file that is not included in the repository.
-
-Automated testing should be added to validate:
-
-- Agent workflow execution.
-- Tool invocation and error handling.
-- PDF ingestion and retrieval.
-- Conversation checkpoint persistence.
-- Environment variable configuration.
-- Docker health and application startup.
-
-## 🔐 Security Considerations
-
-Follow these recommendations before deploying the application publicly.
-
-- **Protect API keys:** Never commit `.env` files, credentials, or secrets to GitHub.
-- **Secure Docker builds:** Add `.env` and other sensitive files to `.dockerignore`.
-- **Remove embedded credentials:** The current stock price tool contains an embedded Alpha Vantage credential in `chatbot.py`. Move it to an environment variable and rotate the credential if it has been exposed.
-- **Validate PDF uploads:** Restrict file types and sizes and handle malformed documents safely.
-- **Use trusted FAISS indexes:** FAISS loading uses deserialization functionality that can be unsafe with untrusted index files. Load only trusted data.
-- **Persist important data:** Configure durable storage if conversations and uploaded documents must survive deployments.
-- **Protect the deployment environment:** Restrict access to the EC2 instance, GitHub secrets, and Docker commands.
-- **Avoid exposing sensitive information:** Do not display API keys or internal exception details to end users.
-- **Review human approval flows:** Ensure approval is required before any sensitive action is performed.
 
 ## 📜 License
 
