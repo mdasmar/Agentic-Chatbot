@@ -137,7 +137,7 @@ def resume_hitl_execution(decision):
         st.error(f"Could not resume the requested action: {error}")
 
 st.set_page_config(
-    page_title="Agentic AI Assistant",
+    page_title="Agentic Assistant",
     page_icon="✦",
     layout="wide",
     initial_sidebar_state="expanded",
